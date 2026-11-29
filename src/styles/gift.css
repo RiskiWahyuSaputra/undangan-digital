@@ -4,7 +4,7 @@
 
 .gift-card {
   background:
-    url('/img/layers/bouquet.svg') right -56px top -34px / 120px auto no-repeat,
+    var(--art-bouquet) right -56px top -34px / 120px auto no-repeat,
     rgb(255 255 255 / 94%);
 }
 

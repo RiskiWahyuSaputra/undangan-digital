@@ -1,0 +1,92 @@
+/* Penyesuaian saat aset lukisan (public/img/art) tersedia. */
+
+/* Kastil lukisan = latar penuh, bukan potongan */
+.has-art-castle .layer-castle {
+  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  translate: none;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 1;
+  mask-image: none;
+}
+
+.has-art-castle .scene::after {
+  background: radial-gradient(closest-side, rgb(255 255 255 / 78%) 35%, rgb(255 255 255 / 0%));
+}
+
+.has-art-castle .closing .layer-castle {
+  opacity: 0.55;
+}
+
+.has-art-castle .verse-castle {
+  object-position: center 45%;
+  mask: radial-gradient(closest-side, #000 60%, transparent);
+}
+
+.has-art-treeL .layer-tree-l,
+.has-art-treeR .layer-tree-r {
+  height: 74%;
+  bottom: 6%;
+  opacity: 1;
+}
+
+.has-art-treeL .layer-tree-l {
+  left: -22%;
+}
+
+.has-art-treeR .layer-tree-r {
+  right: -22%;
+}
+
+.has-art-flowers .layer-flowers {
+  left: -6%;
+  width: 112%;
+  bottom: -3%;
+}
+
+.has-art-arch .layer-arch {
+  top: 8%;
+  width: 86%;
+}
+
+/* Tekstur kertas cat air di bagian-bagian terang */
+.has-art-paper .verse,
+.has-art-paper .couple,
+.has-art-paper .gallery,
+.has-art-paper .story {
+  background-image: linear-gradient(rgb(255 255 255 / 35%), rgb(255 255 255 / 35%)), var(--art-paper);
+  background-size: auto, 600px;
+}
+
+/* Bingkai oval lukisan menggantikan bingkai gradasi emas */
+.has-art-frame .person-frame {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.has-art-frame .person-frame img {
+  position: absolute;
+  inset: var(--frame-inset, 13% 15%);
+  width: auto;
+  height: auto;
+  border: 0;
+}
+
+.has-art-frame .person-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--art-frame) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.has-art-frame .person-frame::after {
+  display: none;
+}

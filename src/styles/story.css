@@ -1,6 +1,6 @@
 .story {
   background:
-    url('/img/layers/bouquet.svg') left -40px top 40px / 150px auto no-repeat,
+    var(--art-bouquet) left -40px top 40px / 150px auto no-repeat,
     linear-gradient(var(--mist), #fff);
 }
 

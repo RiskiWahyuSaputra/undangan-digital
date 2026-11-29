@@ -1,6 +1,6 @@
 .events {
   background:
-    url('/img/layers/flowers.svg') center bottom / 100% auto no-repeat,
+    var(--art-flowers) center bottom / 100% auto no-repeat,
     linear-gradient(var(--blue), #6683ad 60%, var(--mist));
   padding-bottom: 160px;
 }
@@ -20,7 +20,7 @@
 
 .event {
   background:
-    url('/img/layers/bouquet.svg') right -30px bottom -24px / 130px auto no-repeat,
+    var(--art-bouquet) right -30px bottom -24px / 130px auto no-repeat,
     rgb(255 255 255 / 92%);
 }
 

@@ -30,7 +30,7 @@ npm run build    # hasil di dist/
 | Nama, orang tua, tanggal, acara, rekening, cerita, teks | `src/data.js` |
 | Foto mempelai, prewedding, galeri | `public/img/foto/` (lalu sesuaikan path di `data.js`) |
 | Musik | `public/audio/musik.mp3` (yang ada sekarang hanya melodi contoh) |
-| Ilustrasi pemandangan | `public/img/layers/*.svg` |
+| Ilustrasi pemandangan | buat dengan Gemini, ikuti [PANDUAN-ASET.md](PANDUAN-ASET.md) (SVG di `public/img/layers/` hanya cadangan) |
 | Warna dan font | variabel di `src/styles/base.css` |
 
 Urutan bagian halaman diatur di array `sections` pada `src/main.js`.

@@ -8,7 +8,9 @@ import './styles/story.css';
 import './styles/gift.css';
 import './styles/rsvp.css';
 import './styles/closing.css';
+import './styles/art.css';
 import { data } from './data.js';
+import { applyArt } from './art.js';
 import { cover } from './sections/cover.js';
 import { hero } from './sections/hero.js';
 import { music } from './sections/music.js';
@@ -26,6 +28,7 @@ import { initReveal } from './reveal.js';
 // Tiap section mengembalikan { html, init? }. Urutan di sini = urutan di halaman.
 const sections = [cover, hero, verse, couple, countdown, events, story, gallery, gift, rsvp, closing, music];
 
+applyArt();
 const app = document.querySelector('#app');
 const built = sections.map((make) => make(data));
 app.innerHTML = built.map((s) => s.html).join('');

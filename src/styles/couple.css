@@ -8,7 +8,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 70px;
-  background: url('/img/layers/flowers.svg') center top / 100% auto no-repeat;
+  background: var(--art-flowers) center top / 100% auto no-repeat;
   transform: scaleY(-1);
   opacity: 0.9;
 }
@@ -99,7 +99,7 @@
   width: 62%;
   aspect-ratio: 200 / 130;
   bottom: -10%;
-  background: url('/img/layers/bouquet.svg') center / contain no-repeat;
+  background: var(--art-bouquet) center / contain no-repeat;
 }
 
 .person-right .person-frame::after {
