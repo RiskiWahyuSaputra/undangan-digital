@@ -93,4 +93,4 @@ Seamless tileable texture of soft handmade watercolor paper, very light ivory wi
 - Kalau Gemini menambahkan tulisan atau tanda tangan di gambar, generate ulang dengan tambahan `absolutely no text or signature anywhere`.
 - Kalau latarnya tidak hijau polos (ada gradasi atau bayangan), minta: `Make the background one single flat color #00FF00, edge to edge`.
 - Untuk resolusi tertinggi, unduh gambar dengan tombol unduh (bukan screenshot).
-- Bingkai foto: kalau foto tidak pas di dalam lubang oval, atur `--frame-inset` di `src/styles/art.css` (bawaan `13% 15%` = jarak atas-bawah dan kiri-kanan).
+- Bingkai foto: kalau foto tidak pas di dalam lubang oval, atur `--frame-inset` di `src/styles/art.css` (urutan atas, kanan, bawah, kiri).

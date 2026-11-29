@@ -18,7 +18,7 @@ export function hero(data) {
   return {
     html: `
       <section class="hero" id="hero" tabindex="-1">
-        ${scene()}
+        ${scene({ arch: false })}
         <div class="hero-text">
           <p class="eyebrow">${esc(data.title)}</p>
           <h2 class="hero-names">${esc(data.couple.groom.nick)}<span>&amp;</span>${esc(data.couple.bride.nick)}</h2>
