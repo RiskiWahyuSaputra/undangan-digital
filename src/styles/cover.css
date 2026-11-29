@@ -2,7 +2,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(#f6f8fb 0%, #e4ebf5 60%, #d3deed 100%);
+  background: var(--scene-bg);
 }
 
 .layer {
@@ -31,7 +31,7 @@
   width: 92%;
   aspect-ratio: 3 / 4;
   translate: -50% -50%;
-  background: radial-gradient(closest-side, rgb(255 255 255 / 92%) 45%, rgb(255 255 255 / 0%));
+  background: radial-gradient(closest-side, rgb(var(--glow) / 92%) 45%, rgb(var(--glow) / 0%));
   pointer-events: none;
 }
 
@@ -119,21 +119,21 @@
   font-weight: 400;
   font-size: clamp(46px, 14vw, 60px);
   line-height: 1.05;
-  color: var(--navy);
+  color: var(--heading);
 }
 
 .cover-names span,
 .hero-names span {
   display: block;
   font-size: 0.6em;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .cover-guest {
   margin: 8px 0 6px;
   padding: 12px 18px;
   border-radius: 14px;
-  background: rgb(255 255 255 / 70%);
+  background: rgb(var(--glow) / 70%);
   backdrop-filter: blur(3px);
 }
 
@@ -146,7 +146,7 @@
 .cover-guest strong {
   font-size: 20px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--heading);
 }
 
 /* Hero */
@@ -166,5 +166,5 @@
   font-family: var(--sans);
   font-size: 14px;
   letter-spacing: 0.3em;
-  color: var(--ink);
+  color: var(--text);
 }

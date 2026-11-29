@@ -26,8 +26,8 @@
   padding: 6px;
   aspect-ratio: 3 / 4;
   border-radius: 999px;
-  background: linear-gradient(135deg, #f0d69a, var(--gold), #f0d69a);
-  box-shadow: 0 14px 30px rgb(44 69 105 / 22%);
+  background: linear-gradient(135deg, var(--accent-light), var(--accent), var(--accent-light));
+  box-shadow: 0 14px 30px rgb(var(--shadow) / 22%);
 }
 
 .closing-photo img {
@@ -35,7 +35,7 @@
   height: 100%;
   border-radius: 999px;
   object-fit: cover;
-  border: 3px solid #fff;
+  border: 3px solid var(--photo-border);
 }
 
 .closing-inner p {
@@ -53,7 +53,7 @@
   font-family: var(--script);
   font-weight: 400;
   font-size: 50px;
-  color: var(--navy);
+  color: var(--heading);
 }
 
 .footer {
@@ -62,8 +62,8 @@
   font-size: 12px;
   letter-spacing: 0.1em;
   text-align: center;
-  color: rgb(255 255 255 / 85%);
-  background: var(--navy);
+  color: var(--on-footer);
+  background: var(--footer);
 }
 
 .footer p {

@@ -1,5 +1,5 @@
 .verse {
-  background: linear-gradient(var(--cream), #fff);
+  background: linear-gradient(var(--bg), var(--bg-alt));
 }
 
 .verse::before,
@@ -31,7 +31,7 @@
   margin: 0 0 14px;
   font-size: 17px;
   font-style: italic;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .verse cite {
@@ -39,13 +39,13 @@
   font-size: 13px;
   font-style: normal;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--heading);
 }
 
 .couple {
   background:
-    radial-gradient(circle at 20% 30%, rgb(255 255 255 / 90%), transparent 60%),
-    linear-gradient(#fff, var(--mist));
+    radial-gradient(circle at 20% 30%, rgb(var(--glow) / 90%), transparent 60%),
+    linear-gradient(var(--bg-alt), var(--tint));
 }
 
 .couple::before {
@@ -80,8 +80,8 @@
   aspect-ratio: 3 / 4;
   padding: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f0d69a, var(--gold), #f0d69a);
-  box-shadow: 0 14px 30px rgb(44 69 105 / 22%);
+  background: linear-gradient(135deg, var(--accent-light), var(--accent), var(--accent-light));
+  box-shadow: 0 14px 30px rgb(var(--shadow) / 22%);
 }
 
 .person-frame img {
@@ -89,7 +89,7 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #fff;
+  border: 3px solid var(--photo-border);
 }
 
 /* Rangkaian bunga di pojok bingkai */
@@ -116,7 +116,7 @@
   font-weight: 400;
   font-size: 36px;
   line-height: 1.2;
-  color: var(--navy);
+  color: var(--heading);
 }
 
 .person-info p {
@@ -137,8 +137,8 @@
   height: 44px;
   margin-top: 8px;
   border-radius: 50%;
-  color: #fff;
-  background: var(--gold);
+  color: var(--on-primary);
+  background: var(--accent);
 }
 
 .person-ig svg {
@@ -151,5 +151,5 @@
   font-family: var(--script);
   font-size: 64px;
   line-height: 1;
-  color: var(--gold);
+  color: var(--accent);
 }

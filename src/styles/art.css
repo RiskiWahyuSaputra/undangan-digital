@@ -15,7 +15,7 @@
 }
 
 .has-art-castle .scene::after {
-  background: radial-gradient(closest-side, rgb(255 255 255 / 78%) 35%, rgb(255 255 255 / 0%));
+  background: radial-gradient(closest-side, rgb(var(--glow) / 78%) 35%, rgb(var(--glow) / 0%));
 }
 
 .has-art-castle .closing .layer-castle {
@@ -59,7 +59,7 @@
 .has-art-paper .couple,
 .has-art-paper .gallery,
 .has-art-paper .story {
-  background-image: linear-gradient(rgb(255 255 255 / 35%), rgb(255 255 255 / 35%)), var(--art-paper);
+  background-image: linear-gradient(var(--paper-veil), var(--paper-veil)), var(--art-paper);
   background-size: auto, cover;
   background-position: 0 0, center top;
   background-repeat: no-repeat, repeat-y;

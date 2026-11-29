@@ -4,7 +4,7 @@
   display: grid;
   align-items: end;
   background:
-    linear-gradient(180deg, rgb(44 69 105 / 5%) 30%, rgb(44 69 105 / 78%)),
+    linear-gradient(180deg, rgb(var(--shadow) / 5%) 30%, rgb(var(--shadow) / 78%)),
     var(--photo) center / cover no-repeat;
   color: #fff;
 }

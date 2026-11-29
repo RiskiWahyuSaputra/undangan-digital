@@ -1,5 +1,5 @@
 .rsvp {
-  background: linear-gradient(var(--blue), var(--mist));
+  background: linear-gradient(var(--band), var(--tint));
   padding-top: 24px;
 }
 
@@ -44,11 +44,12 @@
   width: 100%;
   min-height: 46px;
   padding: 10px 14px;
-  border: 1px solid #cfd8e6;
+  border: 1px solid var(--line);
   border-radius: 12px;
   font-family: var(--sans);
   font-size: 16px;
-  background: #fff;
+  color: var(--text);
+  background: var(--field);
 }
 
 .rsvp-form textarea {
@@ -58,8 +59,8 @@
 .rsvp-form input:focus,
 .rsvp-form textarea:focus,
 .rsvp-form select:focus {
-  border-color: var(--blue);
-  outline: 2px solid rgb(79 111 156 / 25%);
+  border-color: var(--primary-hover);
+  outline: 2px solid rgb(var(--shadow) / 25%);
 }
 
 .rsvp-form .btn {
@@ -101,7 +102,7 @@
 .wish {
   padding: 12px 14px;
   border-radius: 12px;
-  background: var(--mist);
+  background: var(--tint);
 }
 
 .wish-head {
@@ -110,7 +111,7 @@
   gap: 8px;
   font-family: var(--sans);
   font-size: 14px;
-  color: var(--navy);
+  color: var(--heading);
 }
 
 .wish p {
@@ -158,7 +159,7 @@
   border: 0;
   font-family: var(--sans);
   font-size: 13px;
-  color: var(--blue);
+  color: var(--link);
   text-decoration: underline;
   background: none;
   cursor: pointer;

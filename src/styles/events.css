@@ -1,16 +1,16 @@
 .events {
   background:
     var(--art-flowers) center bottom / 100% auto no-repeat,
-    linear-gradient(var(--blue), #6683ad 60%, var(--mist));
+    linear-gradient(var(--band), var(--band-2) 60%, var(--tint));
   padding-bottom: 160px;
 }
 
 .events > .eyebrow {
-  color: rgb(255 255 255 / 80%);
+  color: var(--on-band-muted);
 }
 
 .events > .script-title {
-  color: #fff;
+  color: var(--on-band);
 }
 
 .events-list {
@@ -21,7 +21,7 @@
 .event {
   background:
     var(--art-bouquet) right -30px bottom -24px / 130px auto no-repeat,
-    rgb(255 255 255 / 92%);
+    var(--surface-strong);
 }
 
 .event .script-title {
@@ -36,7 +36,7 @@
 .event-day {
   font-size: 20px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--heading);
 }
 
 .event-time {
