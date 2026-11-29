@@ -33,8 +33,9 @@
   --paper-veil: rgb(10 8 6 / 55%);
   --shadow: 0 0 0;
   --glow: 14 10 7;
-  --frame-ratio: 3 / 4;
-  --frame-inset: 15% 17% 18% 17%;
+  /* Lubang bingkai.webp (diukur dari gambar): atas kanan bawah kiri */
+  --frame-ratio: 731 / 1000;
+  --frame-inset: 15% 13.8% 13.4% 13.8%;
 }
 
 [data-theme='jawa'] .backdrop {
@@ -78,18 +79,18 @@
 
 [data-theme='jawa'] .layer-side-l,
 [data-theme='jawa'] .layer-side-r {
-  bottom: 3%;
-  height: 60%;
+  bottom: 7%;
+  height: 50%;
   opacity: 1;
   filter: drop-shadow(0 6px 18px rgb(0 0 0 / 60%));
 }
 
 [data-theme='jawa'] .layer-side-l {
-  left: -10%;
+  left: -24%;
 }
 
 [data-theme='jawa'] .layer-side-r {
-  right: -10%;
+  right: -24%;
 }
 
 [data-theme='jawa'] .layer-front {
@@ -282,4 +283,12 @@
 
 [data-theme='jawa'] .music circle:nth-of-type(5) {
   fill: #140f0b;
+}
+
+/* Hiasan sudut Jawa berbentuk L yang membuka dari kiri bawah */
+[data-theme='jawa'] .event,
+[data-theme='jawa'] .gift-card {
+  background:
+    var(--art-corner) left -6px bottom -6px / 110px auto no-repeat,
+    var(--surface-strong);
 }

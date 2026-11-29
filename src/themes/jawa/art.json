@@ -1,1 +1,10 @@
-{}
+{
+  "back": "/img/art/jawa/latar.webp",
+  "sideL": "/img/art/jawa/wayang-kiri.webp",
+  "sideR": "/img/art/jawa/wayang-kanan.webp",
+  "center": "/img/art/jawa/gunungan.webp",
+  "front": "/img/art/jawa/ornamen-bawah.webp",
+  "corner": "/img/art/jawa/sudut.webp",
+  "frame": "/img/art/jawa/bingkai.webp",
+  "paper": "/img/art/jawa/batik.webp"
+}
