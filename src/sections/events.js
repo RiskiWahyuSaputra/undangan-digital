@@ -2,6 +2,7 @@ import { label } from '../themes/index.js';
 import { esc, icon } from '../utils.js';
 
 export function events(data) {
+  if (!data.events.length) return { html: '' };
   const cards = data.events
     .map(
       (ev) => `

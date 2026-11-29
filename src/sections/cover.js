@@ -8,11 +8,10 @@ function guestName() {
   return to ? to.trim().slice(0, 80) : '';
 }
 
-const kayon = theme.intro === 'kayon';
-
 // Masuk: gerbang membesar di depan kastil, atau gunungan muncul lalu
 // "dikebyokkan" seperti dalang membuka pertunjukan wayang.
 function introIn(q) {
+  const kayon = theme.intro === 'kayon';
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   tl.from(q('.layer-back'), { scale: 1.2, opacity: 0, duration: 1.8 });
   if (kayon) {
@@ -34,6 +33,7 @@ function introIn(q) {
 
 // Keluar: gerbang dilewati (membesar), atau gunungan diangkat ke atas.
 function introOut(q, el, done) {
+  const kayon = theme.intro === 'kayon';
   const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, onComplete: done });
   tl.to(q('.cover-text'), { opacity: 0, y: -20, duration: 0.5 });
   if (kayon) {

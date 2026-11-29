@@ -1,4 +1,3 @@
-import { data } from '../data.js';
 import klasikArt from './klasik/art.json';
 import jawaArt from './jawa/art.json';
 
@@ -20,7 +19,7 @@ const baseLabels = {
 
 // Kunci lapisan: back (latar), sideL/sideR (samping), center (gerbang/gunungan),
 // front (hiasan bawah), extra (hiasan kecil), corner (hiasan sudut), frame, paper.
-const themes = {
+export const themes = {
   klasik: {
     fallback: {
       back: '/img/layers/castle.svg',
@@ -66,22 +65,23 @@ const themes = {
   },
 };
 
-function pick() {
+// Data tema aktif. Diisi setupTheme() sebelum halaman dirender.
+export let theme = null;
+
+export function setupTheme(data) {
   const fromUrl = new URLSearchParams(location.search).get('tema');
-  return themes[fromUrl] ? fromUrl : themes[data.theme] ? data.theme : 'klasik';
+  const name = themes[fromUrl] ? fromUrl : themes[data.theme] ? data.theme : 'klasik';
+  const t = themes[name];
+  theme = {
+    name,
+    ready: t.ready,
+    art: { frame: '', paper: '', ...t.fallback, ...t.ready },
+    labels: { ...baseLabels, ...t.labels, ...data.labels },
+    music: data.music || t.music,
+    intro: t.intro,
+    emblem: t.emblem,
+  };
+  return theme;
 }
-
-export const themeName = pick();
-const t = themes[themeName];
-
-export const theme = {
-  name: themeName,
-  ready: t.ready,
-  art: { frame: '', paper: '', ...t.fallback, ...t.ready },
-  labels: { ...baseLabels, ...t.labels, ...data.labels },
-  music: data.music || t.music,
-  intro: t.intro,
-  emblem: t.emblem,
-};
 
 export const label = (key) => theme.labels[key];

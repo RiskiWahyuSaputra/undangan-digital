@@ -225,3 +225,9 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+.not-found {
+  display: grid;
+  place-content: center;
+  min-height: 100dvh;
+}

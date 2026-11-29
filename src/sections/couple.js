@@ -18,7 +18,7 @@ export function couple(data) {
   return {
     html: `
       <section class="section couple">
-        <p class="couple-opening" data-reveal>${esc(data.opening)}</p>
+        ${data.opening ? `<p class="couple-opening" data-reveal>${esc(data.opening)}</p>` : ''}
         ${person(data.couple.bride, 'right')}
         <p class="couple-amp" data-reveal="zoom" aria-hidden="true">&amp;</p>
         ${person(data.couple.groom, 'left')}

@@ -9,9 +9,9 @@ function calendarUrl(data) {
     action: 'TEMPLATE',
     text: `Pernikahan ${data.couple.short}`,
     dates: `${fmt(data.date)}/${fmt(data.dateEnd)}`,
-    location: `${ev.place}, ${ev.address}`,
     details: `${label('weddingOf')} ${data.couple.short}`,
   });
+  if (ev) params.set('location', [ev.place, ev.address].filter(Boolean).join(', '));
   return `https://calendar.google.com/calendar/render?${params}`;
 }
 
@@ -24,7 +24,7 @@ export function hero(data) {
           <p class="eyebrow">${esc(label('weddingOf'))}</p>
           <h2 class="hero-names">${esc(data.couple.groom.nick)}<span>&amp;</span>${esc(data.couple.bride.nick)}</h2>
           <p class="hero-date">${esc(data.dateLabel)}</p>
-          <a class="btn" href="${calendarUrl(data)}" target="_blank" rel="noopener">${icon.calendar} Save the Date</a>
+          ${data.date ? `<a class="btn" href="${calendarUrl(data)}" target="_blank" rel="noopener">${icon.calendar} Save the Date</a>` : ''}
         </div>
       </section>`,
   };

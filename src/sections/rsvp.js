@@ -1,12 +1,20 @@
 import { label } from '../themes/index.js';
 import { esc } from '../utils.js';
+import { store as db } from '../lib/store.js';
 
 const LABEL = { hadir: 'Hadir', tidak: 'Tidak Hadir', ragu: 'Masih Ragu' };
 const PAGE = 5;
 const LOCAL_KEY = 'undangan-ucapan';
 
-// Penyimpanan: Google Apps Script bila endpoint diisi, selain itu localStorage (mode demo).
-function store(endpoint) {
+// Penyimpanan ucapan: database (undangan dari dashboard), Google Apps Script bila
+// endpoint diisi, selain itu localStorage (mode demo).
+function store(endpoint, invitationId) {
+  if (invitationId) {
+    return {
+      list: () => db.listWishes(invitationId),
+      add: (w) => db.addWish(invitationId, w),
+    };
+  }
   if (!endpoint) {
     const read = () => JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
     return {
@@ -75,7 +83,7 @@ export function rsvp(data) {
         </div>
       </section>`,
     init(root) {
-      const db = store(data.rsvpEndpoint);
+      const wishesDb = store(data.rsvpEndpoint, data._id);
       const el = root.querySelector('#rsvp');
       const form = el.querySelector('form');
       const msg = el.querySelector('.rsvp-msg');
@@ -109,7 +117,7 @@ export function rsvp(data) {
 
       const load = async () => {
         try {
-          wishes = await db.list();
+          wishes = await wishesDb.list();
         } catch {
           listEl.innerHTML = '<li class="wish-empty">Ucapan belum bisa dimuat.</li>';
           return;
@@ -140,7 +148,7 @@ export function rsvp(data) {
         btn.disabled = true;
         btn.textContent = 'Mengirim…';
         try {
-          await db.add(wish);
+          await wishesDb.add(wish);
           wishes = [wish, ...wishes];
           shown = Math.max(shown, PAGE);
           render();

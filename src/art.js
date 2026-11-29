@@ -1,15 +1,13 @@
 import { theme } from './themes/index.js';
 
-// Gambar lukisan (hasil tools/proses-aset.py) bila ada, selain itu SVG cadangan tema.
-export const art = theme.art;
-
+// Pasang tema aktif ke <html>: data-theme, variabel CSS gambar, dan penanda has-art-*.
 export function applyArt() {
   const root = document.documentElement;
+  const art = theme.art;
   root.dataset.theme = theme.name;
   const cssVar = { back: '--art-back', front: '--art-front', corner: '--art-corner', paper: '--art-paper', frame: '--art-frame' };
   for (const [key, name] of Object.entries(cssVar)) {
     if (art[key]) root.style.setProperty(name, `url('${art[key]}')`);
   }
-  // Penanda untuk CSS, mis. html.has-art-back
   Object.keys(theme.ready).forEach((key) => root.classList.add(`has-art-${key}`));
 }

@@ -5,7 +5,7 @@
   align-items: end;
   background:
     linear-gradient(180deg, rgb(var(--shadow) / 5%) 30%, rgb(var(--shadow) / 78%)),
-    var(--photo) center / cover no-repeat;
+    var(--photo, linear-gradient(var(--band), var(--band-2))) center / cover no-repeat;
   color: #fff;
 }
 

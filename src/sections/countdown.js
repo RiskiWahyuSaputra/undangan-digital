@@ -9,9 +9,10 @@ const units = [
 ];
 
 export function countdown(data) {
+  if (!data.date) return { html: '' };
   return {
     html: `
-      <section class="countdown" style="--photo: url('${esc(data.coverPhoto)}')">
+      <section class="countdown" ${data.coverPhoto ? `style="--photo: url('${esc(data.coverPhoto)}')"` : ''}>
         <div class="countdown-inner">
           <h2 class="script-title" data-reveal>${esc(label('countdownTitle'))}</h2>
           <div class="countdown-grid" role="timer" aria-live="off" data-reveal>

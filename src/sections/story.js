@@ -7,7 +7,7 @@ export function story(data) {
     html: `
       <section class="section story">
         <h2 class="script-title" data-reveal>${esc(label('storyTitle'))}</h2>
-        <img class="story-photo" src="${esc(data.coverPhoto)}" alt="Foto ${esc(data.couple.short)}" loading="lazy" data-reveal="zoom" />
+        ${data.coverPhoto ? `<img class="story-photo" src="${esc(data.coverPhoto)}" alt="Foto ${esc(data.couple.short)}" loading="lazy" data-reveal="zoom" />` : ''}
         <ol class="timeline">
           ${data.story
             .map(
