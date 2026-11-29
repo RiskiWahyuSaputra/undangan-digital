@@ -2,6 +2,19 @@
 
 Website undangan pernikahan digital satu halaman, tema klasik biru-emas. Dibuat dengan Vite, JavaScript biasa, dan GSAP.
 
+## Fitur
+
+- Sampul "Buka Undangan" dengan intro animasi ilustrasi berlapis (gerbang, kastil, pohon, bunga, burung)
+- Nama tamu otomatis dari link (`?to=Nama+Tamu`)
+- Musik latar dengan tombol piringan (mulai saat undangan dibuka)
+- Hero dan tombol **Save the Date** ke Google Calendar
+- Ayat, profil mempelai, hitung mundur
+- Rangkaian acara dengan tombol lokasi Google Maps
+- Love story (timeline) dan galeri foto dengan lightbox (bisa digeser di HP)
+- Wedding gift: kartu rekening/e-wallet dengan tombol salin, alamat kirim kado
+- RSVP dan ucapan tamu tersimpan di Google Sheets
+- Animasi muncul saat scroll, menghormati pengaturan *reduce motion*
+
 ## Menjalankan
 
 ```bash
@@ -12,12 +25,26 @@ npm run build    # hasil di dist/
 
 ## Mengganti isi undangan
 
-Semua teks, tanggal, acara, rekening, dan foto ada di `src/data.js`. Untuk klien baru cukup ubah file itu dan ganti foto di `public/img/foto/`.
+| Yang diganti | Lokasi |
+|---|---|
+| Nama, orang tua, tanggal, acara, rekening, cerita, teks | `src/data.js` |
+| Foto mempelai, prewedding, galeri | `public/img/foto/` (lalu sesuaikan path di `data.js`) |
+| Musik | `public/audio/musik.mp3` (yang ada sekarang hanya melodi contoh) |
+| Ilustrasi pemandangan | `public/img/layers/*.svg` |
+| Warna dan font | variabel di `src/styles/base.css` |
 
-## Nama tamu
+Urutan bagian halaman diatur di array `sections` pada `src/main.js`.
 
-Tambahkan `?to=` di link undangan:
+## RSVP dan ucapan
+
+Tanpa pengaturan apa pun, ucapan hanya tersimpan di browser masing-masing (mode demo). Agar semua tamu melihat ucapan yang sama, sambungkan ke Google Sheets dengan mengikuti [apps-script/README.md](apps-script/README.md), lalu isi `VITE_RSVP_ENDPOINT` di file `.env`.
+
+## Link untuk tamu
 
 ```
 https://domain-anda.com/?to=Bapak+Budi+%26+Keluarga
 ```
+
+## Deploy
+
+Hubungkan repo ini ke [Vercel](https://vercel.com) atau [Netlify](https://netlify.com). Build command `npm run build`, output `dist`. Jangan lupa isi `VITE_RSVP_ENDPOINT` di Environment Variables.
