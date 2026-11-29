@@ -1,0 +1,165 @@
+.rsvp {
+  background: linear-gradient(var(--blue), var(--mist));
+  padding-top: 24px;
+}
+
+.rsvp-intro {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+
+.rsvp-stats {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-family: var(--sans);
+  font-size: 12px;
+}
+
+.rsvp-stats span {
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.stat-hadir {
+  color: #2f6b49;
+  background: #dcefe2;
+}
+
+.stat-tidak {
+  color: #8a3b3b;
+  background: #f6dede;
+}
+
+.rsvp-form {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+
+.rsvp-form input,
+.rsvp-form textarea,
+.rsvp-form select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #cfd8e6;
+  border-radius: 12px;
+  font-family: var(--sans);
+  font-size: 16px;
+  background: #fff;
+}
+
+.rsvp-form textarea {
+  resize: vertical;
+}
+
+.rsvp-form input:focus,
+.rsvp-form textarea:focus,
+.rsvp-form select:focus {
+  border-color: var(--blue);
+  outline: 2px solid rgb(79 111 156 / 25%);
+}
+
+.rsvp-form .btn {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.rsvp-form .btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.rsvp-msg {
+  min-height: 1.2em;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.rsvp-msg[data-state='ok'] {
+  color: #2f6b49;
+}
+
+.rsvp-msg[data-state='error'] {
+  color: #a33a3a;
+}
+
+.wishes {
+  display: grid;
+  gap: 10px;
+  max-height: 460px;
+  margin: 22px 0 0;
+  padding: 0 4px 0 0;
+  overflow-y: auto;
+  list-style: none;
+  text-align: left;
+}
+
+.wish {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mist);
+}
+
+.wish-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.wish p {
+  margin: 4px 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.wish time,
+.wish-empty {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.wish-empty {
+  padding: 16px;
+  text-align: center;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.badge-hadir {
+  color: #2f6b49;
+  background: #dcefe2;
+}
+
+.badge-tidak {
+  color: #8a3b3b;
+  background: #f6dede;
+}
+
+.badge-ragu {
+  color: #7a5b1e;
+  background: #f5ead0;
+}
+
+.wishes-more {
+  min-height: 44px;
+  margin-top: 10px;
+  border: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--blue);
+  text-decoration: underline;
+  background: none;
+  cursor: pointer;
+}
