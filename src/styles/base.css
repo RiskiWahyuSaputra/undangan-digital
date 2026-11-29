@@ -69,8 +69,8 @@ a {
   inset: 0;
   z-index: -1;
   background:
-    url('/img/layers/flowers.svg') center bottom / 900px auto repeat-x,
-    url('/img/layers/castle.svg') center 30% / 700px auto no-repeat,
+    url('/img/layers/flowers.svg') center bottom / 560px auto repeat-x,
+    url('/img/layers/castle.svg') center 20% / 620px auto no-repeat,
     linear-gradient(#f4f6fa, #dfe7f2);
   filter: blur(6px) saturate(0.9);
   transform: scale(1.06);

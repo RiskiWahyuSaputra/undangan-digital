@@ -1,8 +1,11 @@
 import './styles/base.css';
+import './styles/cover.css';
 import { data } from './data.js';
+import { cover } from './sections/cover.js';
+import { hero } from './sections/hero.js';
 
 // Tiap section mengembalikan { html, init? }. Urutan di sini = urutan di halaman.
-const sections = [];
+const sections = [cover, hero];
 
 const app = document.querySelector('#app');
 const built = sections.map((make) => make(data));

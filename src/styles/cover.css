@@ -1,0 +1,168 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#f6f8fb 0%, #e4ebf5 60%, #d3deed 100%);
+}
+
+.layer {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.layer-castle {
+  left: 50%;
+  top: 6%;
+  width: 96%;
+  translate: -50% 0;
+  opacity: 0.6;
+}
+
+/* Kabut putih di belakang teks agar nama tetap terbaca */
+.scene::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 92%;
+  aspect-ratio: 3 / 4;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 92%) 45%, rgb(255 255 255 / 0%));
+  pointer-events: none;
+}
+
+.layer-birds {
+  top: 9%;
+  left: 18%;
+  width: 26%;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.layer-tree-l,
+.layer-tree-r {
+  bottom: 10%;
+  height: 60%;
+  width: auto;
+  opacity: 0.8;
+}
+
+.layer-tree-l {
+  left: -16%;
+  transform-origin: left bottom;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+.layer-tree-r {
+  right: -16%;
+  transform-origin: right bottom;
+  animation: sway 8s ease-in-out infinite alternate-reverse;
+}
+
+.layer-arch {
+  left: 50%;
+  top: 12%;
+  width: 80%;
+  z-index: 1;
+  translate: -50% 0;
+}
+
+.layer-flowers {
+  z-index: 2;
+  left: -4%;
+  bottom: -2%;
+  width: 108%;
+}
+
+@keyframes sway {
+  to {
+    rotate: 1.6deg;
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 30px -12px;
+  }
+}
+
+/* Sampul pembuka */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: var(--phone);
+  margin: 0 auto;
+  height: 100dvh;
+}
+
+.cover-text,
+.hero-text {
+  position: absolute;
+  z-index: 3;
+  inset: 26% 16% auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.cover-names,
+.hero-names {
+  margin: 0;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(46px, 14vw, 60px);
+  line-height: 1.05;
+  color: var(--navy);
+}
+
+.cover-names span,
+.hero-names span {
+  display: block;
+  font-size: 0.6em;
+  color: var(--gold);
+}
+
+.cover-guest {
+  margin: 8px 0 6px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 70%);
+  backdrop-filter: blur(3px);
+}
+
+.cover-guest p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.cover-guest strong {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 100dvh;
+  min-height: 640px;
+  outline: none;
+}
+
+.hero-text {
+  inset: 30% 16% auto;
+}
+
+.hero-date {
+  margin: 0 0 10px;
+  font-family: var(--sans);
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: var(--ink);
+}
