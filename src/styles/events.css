@@ -1,0 +1,51 @@
+.events {
+  background:
+    url('/img/layers/flowers.svg') center bottom / 100% auto no-repeat,
+    linear-gradient(var(--blue), #6683ad 60%, var(--mist));
+  padding-bottom: 160px;
+}
+
+.events > .eyebrow {
+  color: rgb(255 255 255 / 80%);
+}
+
+.events > .script-title {
+  color: #fff;
+}
+
+.events-list {
+  display: grid;
+  gap: 22px;
+}
+
+.event {
+  background:
+    url('/img/layers/bouquet.svg') right -30px bottom -24px / 130px auto no-repeat,
+    rgb(255 255 255 / 92%);
+}
+
+.event .script-title {
+  margin: 0;
+  font-size: 44px;
+}
+
+.event p {
+  margin: 0 0 6px;
+}
+
+.event-day {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.event-time {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.event-place {
+  margin: 14px 0 22px !important;
+  font-size: 17px;
+}
