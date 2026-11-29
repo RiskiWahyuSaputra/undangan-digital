@@ -95,6 +95,18 @@ create policy "admin hapus ucapan" on public.wishes
   for delete to authenticated
   using (public.is_admin());
 
+-- ---------- Izin akses (GRANT) ----------
+-- Project Supabase baru tidak otomatis membuka tabel ke API, jadi izinnya ditulis
+-- eksplisit. RLS di atas tetap menyaring baris mana yang boleh dibaca/diubah.
+grant usage on schema public to anon, authenticated;
+grant select on public.invitations to anon, authenticated;
+grant insert, update, delete on public.invitations to authenticated;
+grant select, insert on public.wishes to anon, authenticated;
+grant delete on public.wishes to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+-- Tabel admins sengaja tanpa izin: hanya dibaca lewat is_admin().
+revoke all on public.admins from anon, authenticated;
+
 -- ---------- Penyimpanan foto & musik ----------
 insert into storage.buckets (id, name, public)
 values ('undangan', 'undangan', true)

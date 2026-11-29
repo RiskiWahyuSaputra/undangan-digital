@@ -21,8 +21,9 @@ await db.exec(`
   grant execute on function auth.uid() to anon, authenticated;
 `);
 await db.exec(readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8'));
+// Hanya storage yang diberi izin di sini (di Supabase sudah bawaan). Izin tabel public
+// harus datang dari schema.sql sendiri, seperti di project Supabase baru.
 await db.exec(`
-  grant select, insert, update, delete on all tables in schema public to anon, authenticated;
   grant select, insert, update, delete on storage.objects to anon, authenticated;
   insert into auth.users values
     ('00000000-0000-0000-0000-00000000000a', 'admin@contoh.id'),
@@ -80,10 +81,10 @@ r = await as('anon', '', 'select count(*)::int n from wishes');
 expect('tamu bisa membaca ucapan undangan terbit', r.rows?.[0].n === 1, JSON.stringify(r));
 
 r = await as('anon', '', `update invitations set published = true where id = $1 returning id`, [DRAFT]);
-expect('tamu tidak bisa mengubah undangan', !r.error && r.rows.length === 0, JSON.stringify(r));
+expect('tamu tidak bisa mengubah undangan', !!r.error || r.rows.length === 0, JSON.stringify(r));
 
 r = await as('anon', '', `delete from wishes returning id`);
-expect('tamu tidak bisa menghapus ucapan', !r.error && r.rows.length === 0, JSON.stringify(r));
+expect('tamu tidak bisa menghapus ucapan', !!r.error || r.rows.length === 0, JSON.stringify(r));
 
 r = await as('authenticated', OTHER, `insert into invitations (slug) values ('punya-orang')`);
 expect('user login bukan admin tidak bisa membuat undangan', !!r.error, JSON.stringify(r));
@@ -125,6 +126,12 @@ expect('tamu tidak bisa unggah file', !!r.error, JSON.stringify(r));
 
 r = await as('authenticated', ADMIN, `delete from invitations where id = $1 returning id`, [PUB]);
 expect('admin bisa menghapus undangan', r.rows?.length === 1, JSON.stringify(r));
+
+r = await as('anon', '', 'select * from admins');
+expect('tamu tidak bisa membaca daftar admin', !!r.error, JSON.stringify(r));
+
+r = await as('authenticated', OTHER, 'select * from admins');
+expect('user bukan admin tidak bisa membaca daftar admin', !!r.error, JSON.stringify(r));
 
 // Skema harus aman dijalankan ulang
 try {
