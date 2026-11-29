@@ -24,12 +24,24 @@ Pilih tema lewat `theme` di `src/data.js`, atau untuk pratinjau tambahkan `?tema
 - RSVP dan ucapan tamu tersimpan di Google Sheets
 - Animasi muncul saat scroll, menghormati pengaturan *reduce motion*
 
+## Dashboard
+
+Buka `/admin/` untuk mengelola undangan klien:
+
+- **Template:** pilih gaya (klasik, jawa) lalu buat undangan baru.
+- **Editor:** isi mempelai, waktu, acara, foto, galeri, love story, rekening, dan musik, dengan pratinjau langsung. Tiap undangan punya link sendiri, mis. `/raka-nadia`.
+- **Link tamu:** tempel daftar nama, lalu dapatkan link pribadi (`?to=Nama`) dan pesan WhatsApp siap kirim.
+- **Ucapan & RSVP:** rekap hadir/tidak hadir, hapus ucapan, dan unduh CSV.
+
+Tanpa pengaturan, dashboard berjalan dalam mode demo (data di browser). Untuk dipakai sungguhan, hubungkan Supabase lewat [SETUP-SUPABASE.md](SETUP-SUPABASE.md).
+
 ## Menjalankan
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # hasil di dist/
+npm run test:db  # uji skema dan aturan keamanan database
 ```
 
 ## Mengganti isi undangan
@@ -47,7 +59,7 @@ Urutan bagian halaman diatur di array `sections` pada `src/main.js`.
 
 ## RSVP dan ucapan
 
-Tanpa pengaturan apa pun, ucapan hanya tersimpan di browser masing-masing (mode demo). Agar semua tamu melihat ucapan yang sama, sambungkan ke Google Sheets dengan mengikuti [apps-script/README.md](apps-script/README.md), lalu isi `VITE_RSVP_ENDPOINT` di file `.env`.
+Undangan dari dashboard menyimpan ucapan di Supabase. Untuk undangan tunggal dari `src/data.js` (tanpa dashboard), ucapan bisa disambungkan ke Google Sheets lewat [apps-script/README.md](apps-script/README.md) dengan mengisi `VITE_RSVP_ENDPOINT`.
 
 ## Link untuk tamu
 
@@ -57,4 +69,4 @@ https://domain-anda.com/?to=Bapak+Budi+%26+Keluarga
 
 ## Deploy
 
-Hubungkan repo ini ke [Vercel](https://vercel.com) atau [Netlify](https://netlify.com). Build command `npm run build`, output `dist`. Jangan lupa isi `VITE_RSVP_ENDPOINT` di Environment Variables.
+Hubungkan repo ini ke [Vercel](https://vercel.com) atau [Netlify](https://netlify.com). Build command `npm run build`, output `dist`. Isi variabel dari `.env.example` di Environment Variables.
