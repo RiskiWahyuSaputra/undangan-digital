@@ -7,6 +7,7 @@ Website undangan pernikahan digital satu halaman dengan pilihan tema. Dibuat den
 | Tema | Gaya | Panduan aset |
 |---|---|---|
 | `klasik` | kastil, cat air biru-emas | [PANDUAN-ASET-KLASIK.md](PANDUAN-ASET-KLASIK.md) |
+| `jawa` | adat Jawa hitam-emas: gunungan, wayang Kamajaya-Kamaratih, blencong, kawung, gamelan | [PANDUAN-ASET-JAWA.md](PANDUAN-ASET-JAWA.md) |
 
 Pilih tema lewat `theme` di `src/data.js`, atau untuk pratinjau tambahkan `?tema=nama` di link. Tiap tema berisi `src/themes/<tema>/` (CSS dan daftar aset) dan `public/img/art/<tema>/` (gambar).
 

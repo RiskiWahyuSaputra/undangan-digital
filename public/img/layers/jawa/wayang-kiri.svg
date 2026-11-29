@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 640">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8cd8a"/><stop offset=".55" stop-color="#c9a25a"/><stop offset="1" stop-color="#7d5f27"/></linearGradient></defs>
+<g >
+<path d="M118 600 V640" stroke="#6b4f22" stroke-width="5"/>
+<!-- mahkota -->
+<path d="M88 96 C84 60 100 30 120 14 C118 40 132 52 140 62 C130 70 126 84 128 96Z" fill="url(#g)" stroke="#1a1410" stroke-width="2"/><circle cx="114" cy="46" r="6" fill="#4a1712" stroke="#e8cd8a" stroke-width="2"/><path d="M90 96 C70 110 66 140 74 170 C84 150 90 124 96 104" fill="#1a1410"/>
+<!-- wajah profil hidung panjang -->
+<path d="M96 92 C112 86 126 94 132 104 L160 118 L132 120 C130 132 122 142 112 146 C116 154 112 160 104 160 L98 168 C88 150 84 120 96 92Z" fill="url(#g)" stroke="#1a1410" stroke-width="2"/>
+<circle cx="116" cy="108" r="3" fill="#1a1410"/>
+<!-- leher dan tubuh -->
+<path d="M98 160 C92 190 84 214 86 250 C88 300 96 330 92 380 L140 380 C136 330 142 300 140 250 C140 214 128 190 116 160Z" fill="url(#g)" stroke="#1a1410" stroke-width="2"/>
+<path d="M92 210 Q116 222 140 210 M90 260 Q116 274 140 260 M92 310 Q116 324 138 310" stroke="#1a1410" stroke-width="2" fill="none"/>
+<!-- kain / jarit motif -->
+<path d="M90 380 C70 450 60 520 50 600 L170 600 C162 520 156 450 142 380Z" fill="#4a1712" stroke="url(#g)" stroke-width="3"/>
+<path d="M76 440 H150 M68 500 H160 M60 560 H166" stroke="#c9a25a" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M118 380 L112 600" stroke="#c9a25a" stroke-width="3"/>
+<!-- lengan panjang dengan tangkai -->
+<path d="M136 200 C170 250 182 300 176 360 C174 380 168 392 160 398" stroke="url(#g)" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M160 398 L196 640" stroke="#6b4f22" stroke-width="3"/>
+<path d="M94 200 C70 240 60 280 72 320 C78 336 90 344 100 346" stroke="url(#g)" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M100 346 L30 640" stroke="#6b4f22" stroke-width="3"/>
+<circle cx="162" cy="400" r="6" fill="#e8cd8a"/><circle cx="100" cy="346" r="6" fill="#e8cd8a"/>
+</g></svg>

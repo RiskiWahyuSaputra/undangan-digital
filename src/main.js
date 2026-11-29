@@ -9,6 +9,7 @@ import './styles/gift.css';
 import './styles/rsvp.css';
 import './styles/closing.css';
 import './themes/klasik/theme.css';
+import './themes/jawa/theme.css';
 import { data } from './data.js';
 import { applyArt } from './art.js';
 import { label } from './themes/index.js';

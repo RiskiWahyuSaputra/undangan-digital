@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 720">
+<defs>
+<radialGradient id="glow" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#3a2a17"/><stop offset=".6" stop-color="#16110c"/><stop offset="1" stop-color="#0a0806"/></radialGradient>
+<pattern id="k" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#c9a25a" stroke-opacity=".08" stroke-width="1.2"><ellipse cx="30" cy="15" rx="9" ry="14"/><ellipse cx="30" cy="45" rx="9" ry="14"/><ellipse cx="15" cy="30" rx="14" ry="9"/><ellipse cx="45" cy="30" rx="14" ry="9"/></g></pattern>
+</defs>
+<rect width="400" height="720" fill="url(#glow)"/>
+<rect width="400" height="720" fill="url(#k)"/>
+<g fill="none" stroke="#c9a25a" stroke-opacity=".35" stroke-width="2">
+<path d="M40 210 L130 120 H270 L360 210"/><path d="M130 120 L170 70 H230 L270 120"/>
+<path d="M60 210 H340"/><path d="M90 210 V520 M310 210 V520 M160 210 V520 M240 210 V520"/>
+</g>
+</svg>

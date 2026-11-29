@@ -1,0 +1,285 @@
+/* Tema Jawa: hitam, emas prada, coklat sogan. Semua aturan dibatasi [data-theme='jawa']. */
+
+[data-theme='jawa'] {
+  --page: #0b0907;
+  --page-gradient: radial-gradient(circle at 50% 30%, #2a1d12, #0b0907 70%);
+  --bg: #120e0b;
+  --bg-alt: #17120e;
+  --tint: #1d1712;
+  --text: #eadfc6;
+  --muted: #b7a684;
+  --heading: #e6c97f;
+  --accent: #c9a25a;
+  --accent-soft: #8f7236;
+  --accent-light: #f0d69a;
+  --primary: linear-gradient(135deg, #f0d69a, #c9a25a 55%, #9c7a37);
+  --primary-hover: #e3c587;
+  --on-primary: #1a130c;
+  --band: #2a1a10;
+  --band-2: #1b120c;
+  --band-soft: #5a3d1f;
+  --on-band: #f0d69a;
+  --on-band-muted: rgb(240 214 154 / 75%);
+  --link: #e3c587;
+  --surface: rgb(24 18 13 / 78%);
+  --surface-strong: rgb(24 18 13 / 92%);
+  --field: #1f1813;
+  --line: #4a3a26;
+  --photo-border: #c9a25a;
+  --footer: #000;
+  --on-footer: rgb(240 214 154 / 80%);
+  --bank-card: linear-gradient(135deg, #2e231a, #15100c);
+  --scene-bg: radial-gradient(circle at 50% 30%, #2d2014, #0b0907 75%);
+  --paper-veil: rgb(10 8 6 / 55%);
+  --shadow: 0 0 0;
+  --glow: 14 10 7;
+  --frame-ratio: 3 / 4;
+  --frame-inset: 15% 17% 18% 17%;
+}
+
+[data-theme='jawa'] .backdrop {
+  background:
+    var(--art-front) center bottom / 900px auto repeat-x,
+    var(--art-back) center 30% / cover no-repeat,
+    var(--page-gradient);
+  filter: blur(8px) brightness(0.8);
+}
+
+[data-theme='jawa'] .phone {
+  box-shadow: 0 0 0 1px rgb(201 162 90 / 25%), 0 30px 80px rgb(0 0 0 / 60%);
+}
+
+/* Pemandangan: latar penuh, gunungan di tengah, wayang di kiri-kanan */
+[data-theme='jawa'] .layer-back {
+  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  translate: none;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 1;
+  mask-image: none;
+}
+
+/* Dipusatkan dengan margin, bukan translate, agar tidak bentrok dengan transform GSAP */
+[data-theme='jawa'] .layer-center {
+  left: 0;
+  right: 0;
+  top: 7%;
+  width: auto;
+  height: 66%;
+  margin-inline: auto;
+  translate: none;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 24px rgb(240 190 100 / 25%));
+}
+
+[data-theme='jawa'] .layer-side-l,
+[data-theme='jawa'] .layer-side-r {
+  bottom: 3%;
+  height: 60%;
+  opacity: 1;
+  filter: drop-shadow(0 6px 18px rgb(0 0 0 / 60%));
+}
+
+[data-theme='jawa'] .layer-side-l {
+  left: -10%;
+}
+
+[data-theme='jawa'] .layer-side-r {
+  right: -10%;
+}
+
+[data-theme='jawa'] .layer-front {
+  left: -2%;
+  width: 104%;
+  bottom: -1%;
+}
+
+/* Cahaya blencong yang berkedip */
+[data-theme='jawa'] .scene::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: -10%;
+  width: 140%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(255 196 110 / 28%), rgb(255 170 80 / 8%) 55%, transparent);
+  animation: blencong 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes blencong {
+  0%, 100% { opacity: 0.85; }
+  18% { opacity: 1; }
+  33% { opacity: 0.72; }
+  52% { opacity: 0.95; }
+  71% { opacity: 0.8; }
+}
+
+[data-theme='jawa'] .scene::after {
+  background: radial-gradient(closest-side, rgb(8 6 4 / 78%) 40%, rgb(8 6 4 / 0%));
+}
+
+[data-theme='jawa'] .cover-text,
+[data-theme='jawa'] .hero-text {
+  text-shadow: 0 2px 16px rgb(0 0 0 / 80%);
+}
+
+[data-theme='jawa'] .cover-text {
+  inset: 30% 18% auto;
+}
+
+[data-theme='jawa'] .hero-text {
+  inset: 32% 20% auto;
+}
+
+[data-theme='jawa'] .cover-names,
+[data-theme='jawa'] .hero-names,
+[data-theme='jawa'] .closing-names {
+  color: var(--heading);
+}
+
+[data-theme='jawa'] .cover-guest {
+  border: 1px solid rgb(201 162 90 / 35%);
+}
+
+[data-theme='jawa'] .eyebrow {
+  color: var(--accent);
+  letter-spacing: 0.35em;
+}
+
+[data-theme='jawa'] .btn {
+  box-shadow: 0 6px 22px rgb(201 162 90 / 25%);
+}
+
+[data-theme='jawa'] .btn:hover {
+  background: var(--primary-hover);
+}
+
+/* Bagian-bagian: tekstur batik dan garis emas */
+[data-theme='jawa'] .verse,
+[data-theme='jawa'] .couple,
+[data-theme='jawa'] .story,
+[data-theme='jawa'] .gallery {
+  background-image: linear-gradient(var(--paper-veil), var(--paper-veil)), var(--art-paper);
+  background-size: auto, 120px;
+  background-position: 0 0, center top;
+  background-repeat: no-repeat, repeat;
+  background-color: var(--bg);
+}
+
+[data-theme='jawa'].has-art-paper .verse,
+[data-theme='jawa'].has-art-paper .couple,
+[data-theme='jawa'].has-art-paper .story,
+[data-theme='jawa'].has-art-paper .gallery {
+  background-size: auto, 420px;
+}
+
+[data-theme='jawa'] .verse::before {
+  height: 60px;
+  opacity: 1;
+}
+
+[data-theme='jawa'] .verse-emblem-center {
+  width: 120px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+  mask: none;
+  filter: drop-shadow(0 0 18px rgb(240 190 100 / 30%));
+}
+
+[data-theme='jawa'] .card {
+  border: 1px solid rgb(201 162 90 / 30%);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 45%);
+}
+
+[data-theme='jawa'] .person-info h3 {
+  color: var(--heading);
+}
+
+[data-theme='jawa'] .events {
+  background:
+    var(--art-front) center bottom / 100% auto no-repeat,
+    linear-gradient(var(--bg-alt), var(--band) 40%, #0b0907);
+}
+
+[data-theme='jawa'] .bank-name {
+  color: var(--accent);
+}
+
+[data-theme='jawa'] .bank-card {
+  color: var(--text);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 40%), inset 0 0 0 1px rgb(201 162 90 / 35%);
+}
+
+[data-theme='jawa'] .gift {
+  background: linear-gradient(var(--bg-alt), var(--band) 30%, var(--band));
+}
+
+[data-theme='jawa'] .rsvp {
+  background: linear-gradient(var(--band), var(--bg));
+}
+
+[data-theme='jawa'] .rsvp-msg[data-state='ok'] {
+  color: #8fd1a6;
+}
+
+[data-theme='jawa'] .rsvp-msg[data-state='error'] {
+  color: #f0a3a3;
+}
+
+[data-theme='jawa'] .wish-head {
+  color: var(--heading);
+}
+
+[data-theme='jawa'] .timeline h3 {
+  color: var(--heading);
+}
+
+[data-theme='jawa'] .music {
+  box-shadow: 0 0 0 2px var(--accent), 0 6px 18px rgb(0 0 0 / 50%);
+}
+
+[data-theme='jawa'] .footer {
+  border-top: 1px solid rgb(201 162 90 / 30%);
+}
+
+/* Penutup: gelap dengan wayang berhadapan */
+[data-theme='jawa'] .closing .layer-back {
+  opacity: 0.7;
+}
+
+[data-theme='jawa'] .closing .scene::after {
+  top: 40%;
+  width: 135%;
+}
+
+[data-theme='jawa'] .closing .layer-side-l,
+[data-theme='jawa'] .closing .layer-side-r {
+  height: 42%;
+  bottom: 2%;
+}
+
+[data-theme='jawa'] .closing-inner {
+  padding-bottom: 340px;
+}
+
+/* Piringan musik hitam-emas */
+[data-theme='jawa'] .music circle:nth-of-type(1) {
+  fill: #140f0b;
+}
+
+[data-theme='jawa'] .music circle:nth-of-type(2),
+[data-theme='jawa'] .music circle:nth-of-type(3) {
+  stroke: #8f7236;
+}
+
+[data-theme='jawa'] .music circle:nth-of-type(5) {
+  fill: #140f0b;
+}

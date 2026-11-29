@@ -34,6 +34,8 @@ const themes = {
     ready: klasikArt,
     labels: {},
     music: '/audio/musik.mp3',
+    intro: 'gerbang',
+    emblem: 'back',
   },
   jawa: {
     fallback: {
@@ -44,6 +46,7 @@ const themes = {
       front: '/img/layers/jawa/ornamen-bawah.svg',
       extra: '',
       corner: '/img/layers/jawa/sudut.svg',
+      paper: '/img/layers/jawa/kawung.svg',
     },
     ready: jawaArt,
     labels: {
@@ -58,6 +61,8 @@ const themes = {
       closingSign: 'Ingkang gadhah gati,',
     },
     music: '/audio/gamelan.mp3',
+    intro: 'kayon',
+    emblem: 'center',
   },
 };
 
@@ -75,6 +80,8 @@ export const theme = {
   art: { frame: '', paper: '', ...t.fallback, ...t.ready },
   labels: { ...baseLabels, ...t.labels, ...data.labels },
   music: data.music || t.music,
+  intro: t.intro,
+  emblem: t.emblem,
 };
 
 export const label = (key) => theme.labels[key];

@@ -153,3 +153,39 @@
   line-height: 1;
   color: var(--accent);
 }
+
+/* Bingkai lukisan (aset 'frame' tema) menggantikan bingkai gradasi emas */
+.has-art-frame .person-frame {
+  aspect-ratio: var(--frame-ratio, 3 / 4);
+  width: 70%;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.has-art-frame .person-frame img {
+  position: absolute;
+  inset: var(--frame-inset, 15%);
+  width: auto;
+  height: auto;
+  border: 0;
+}
+
+.has-art-frame .person-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--art-frame) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.has-art-frame .person-frame::after {
+  display: none;
+}
+
+/* Hiasan bingkai mempelai pria di sisi sebaliknya */
+.has-art-frame .person-left .person-frame::before {
+  transform: scaleX(-1);
+}
