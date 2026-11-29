@@ -4,6 +4,7 @@ import { themes } from '../themes/index.js';
 import { esc } from '../utils.js';
 import { renderEditor } from './editor.js';
 import { renderGuests } from './guests.js';
+import { renderWishes } from './wishes.js';
 
 const root = document.querySelector('#admin');
 export const inviteUrl = (slug) => `${location.origin}/${slug}`;
@@ -15,6 +16,7 @@ const routes = [
   [/^#\/baru\/(\w+)$/, (m) => renderEditor(main(), { theme: m[1] })],
   [/^#\/edit\/([\w-]+)$/, (m) => renderEditor(main(), { id: m[1] })],
   [/^#\/tamu\/([\w-]+)$/, (m) => renderGuests(main(), m[1])],
+  [/^#\/ucapan\/([\w-]+)$/, (m) => renderWishes(main(), m[1])],
 ];
 
 function main() {
@@ -96,7 +98,7 @@ async function listPage() {
   const el = main();
   el.innerHTML = `
     <div class="page-head">
-      <div><h1>Daftar undangan</h1><p>Semua undangan klien. Buka editor untuk mengubah isi, atau buat link pribadi untuk tiap tamu.</p></div>
+      <div><h1>Daftar undangan</h1><p>Semua undangan klien. Ubah isi di editor, buat link pribadi untuk tiap tamu, dan pantau ucapan yang masuk.</p></div>
       <a class="btn btn-primary" href="#/template">Buat undangan</a>
     </div>
     <p class="msg" role="status">Memuat…</p>`;
@@ -140,6 +142,7 @@ function rowHtml(r) {
       <td><div class="actions">
         <a class="btn btn-small" href="#/edit/${r.id}">Edit</a>
         <a class="btn btn-small" href="#/tamu/${r.id}">Link tamu</a>
+        <a class="btn btn-small" href="#/ucapan/${r.id}">Ucapan</a>
       </div></td>
     </tr>`;
 }
