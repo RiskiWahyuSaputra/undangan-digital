@@ -21,6 +21,9 @@ const baseLabels = {
 // front (hiasan bawah), extra (hiasan kecil), corner (hiasan sudut), frame, paper.
 export const themes = {
   klasik: {
+    title: 'Klasik Biru-Emas',
+    description: 'Kastil dongeng bergaya lukisan cat air, gerbang emas yang terbuka, dan bunga peony biru-krem.',
+    thumb: '/img/template/klasik.webp',
     fallback: {
       back: '/img/layers/castle.svg',
       sideL: '/img/layers/tree-left.svg',
@@ -37,6 +40,9 @@ export const themes = {
     emblem: 'back',
   },
   jawa: {
+    title: 'Adat Jawa',
+    description: 'Hitam dan emas prada: gunungan yang dikebyokkan, wayang Kamajaya-Kamaratih, cahaya blencong, dan gamelan.',
+    thumb: '/img/template/jawa.webp',
     fallback: {
       back: '/img/layers/jawa/latar.svg',
       sideL: '/img/layers/jawa/wayang-kiri.svg',
