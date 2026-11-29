@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6da"/><stop offset="1" stop-color="#cbbfae"/></linearGradient></defs>
+<rect width="600" height="400" fill="url(#bg)"/>
+<circle cx="480.0" cy="80.0" r="150.0" fill="#fff" opacity=".35"/>
+<path d="M156.0 400 C156.0 304.0 192.0 268.0 240 268.0 C288.0 268.0 324.0 304.0 324.0 400Z" fill="#3f5579"/><circle cx="240" cy="220.0" r="40.8" fill="#3f5579"/><path d="M279.5 400 C279.5 308.0 314.0 273.5 360 273.5 C406.0 273.5 440.5 308.0 440.5 400Z" fill="#7e95b8"/><path d="M314.0 239.0 C309.4 170.00000000000003 410.6 170.00000000000003 406.0 239.0 L419.8 290.75 H300.2Z" fill="#7e95b8"/><circle cx="360" cy="227.5" r="39.099999999999994" fill="#7e95b8"/>
+<text x="300.0" y="382" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#2c4569" opacity=".55">ganti dengan foto asli</text>
+</svg>

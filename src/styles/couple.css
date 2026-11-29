@@ -1,0 +1,155 @@
+.verse {
+  background: linear-gradient(var(--cream), #fff);
+}
+
+.verse::before,
+.couple::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 70px;
+  background: url('/img/layers/flowers.svg') center top / 100% auto no-repeat;
+  transform: scaleY(-1);
+  opacity: 0.9;
+}
+
+.verse-castle {
+  width: 150px;
+  margin: 24px auto 10px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 40%;
+  mask: radial-gradient(closest-side, #000 70%, transparent);
+}
+
+.verse blockquote {
+  margin: 0;
+}
+
+.verse blockquote p {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.verse cite {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.couple {
+  background:
+    radial-gradient(circle at 20% 30%, rgb(255 255 255 / 90%), transparent 60%),
+    linear-gradient(#fff, var(--mist));
+}
+
+.couple::before {
+  display: none;
+}
+
+.couple-opening {
+  max-width: 320px;
+  margin: 0 auto 40px;
+  font-size: 16px;
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.person-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.person-left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.person-frame {
+  position: relative;
+  width: 64%;
+  aspect-ratio: 3 / 4;
+  padding: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0d69a, var(--gold), #f0d69a);
+  box-shadow: 0 14px 30px rgb(44 69 105 / 22%);
+}
+
+.person-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+}
+
+/* Rangkaian bunga di pojok bingkai */
+.person-frame::after {
+  content: '';
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 200 / 130;
+  bottom: -10%;
+  background: url('/img/layers/bouquet.svg') center / contain no-repeat;
+}
+
+.person-right .person-frame::after {
+  left: -20%;
+}
+
+.person-left .person-frame::after {
+  right: -20%;
+}
+
+.person-info h3 {
+  margin: 0 0 4px;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.person-info p {
+  margin: 0;
+  max-width: 260px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.person-right .person-info p {
+  margin-left: auto;
+}
+
+.person-ig {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 8px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--gold);
+}
+
+.person-ig svg {
+  width: 20px;
+  height: 20px;
+}
+
+.couple-amp {
+  margin: 36px 0;
+  font-family: var(--script);
+  font-size: 64px;
+  line-height: 1;
+  color: var(--gold);
+}

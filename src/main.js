@@ -1,17 +1,22 @@
 import './styles/base.css';
 import './styles/cover.css';
 import './styles/music.css';
+import './styles/couple.css';
 import { data } from './data.js';
 import { cover } from './sections/cover.js';
 import { hero } from './sections/hero.js';
 import { music } from './sections/music.js';
+import { verse } from './sections/verse.js';
+import { couple } from './sections/couple.js';
+import { initReveal } from './reveal.js';
 
 // Tiap section mengembalikan { html, init? }. Urutan di sini = urutan di halaman.
-const sections = [cover, hero, music];
+const sections = [cover, hero, verse, couple, music];
 
 const app = document.querySelector('#app');
 const built = sections.map((make) => make(data));
 app.innerHTML = built.map((s) => s.html).join('');
 built.forEach((s) => s.init?.(app));
+initReveal(app);
 
 document.title = `${data.title} ${data.couple.short}`;
