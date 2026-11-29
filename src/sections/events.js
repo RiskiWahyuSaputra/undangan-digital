@@ -1,3 +1,4 @@
+import { label } from '../themes/index.js';
 import { esc, icon } from '../utils.js';
 
 export function events(data) {
@@ -17,8 +18,8 @@ export function events(data) {
   return {
     html: `
       <section class="section events">
-        <p class="eyebrow" data-reveal>Save the date</p>
-        <h2 class="script-title" data-reveal>Rangkaian Acara</h2>
+        <p class="eyebrow" data-reveal>${esc(label('eventsEyebrow'))}</p>
+        <h2 class="script-title" data-reveal>${esc(label('eventsTitle'))}</h2>
         <div class="events-list">${cards}</div>
       </section>`,
   };

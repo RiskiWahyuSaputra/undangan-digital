@@ -1,6 +1,11 @@
 // Semua isi undangan ada di file ini. Untuk klien baru cukup ganti data di sini.
 export const data = {
-  title: 'The Wedding of',
+  // Tema tampilan: 'klasik' (biru-emas) atau 'jawa' (adat Jawa hitam-emas).
+  // Untuk pratinjau bisa juga lewat link: ?tema=jawa
+  theme: 'klasik',
+
+  // Opsional: ganti judul bagian, mis. labels: { storyTitle: 'Kisah Kami' }
+  labels: {},
   couple: {
     short: 'Raka & Nadia',
     bride: {
@@ -97,6 +102,6 @@ export const data = {
   closing:
     'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.',
 
-  // Taruh file musik sendiri di public/audio/ lalu isi path-nya.
-  music: '/audio/musik.mp3',
+  // Kosongkan untuk musik bawaan tema, atau isi path file sendiri di public/audio/.
+  music: '',
 };

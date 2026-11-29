@@ -8,9 +8,10 @@ import './styles/story.css';
 import './styles/gift.css';
 import './styles/rsvp.css';
 import './styles/closing.css';
-import './styles/art.css';
+import './themes/klasik/theme.css';
 import { data } from './data.js';
 import { applyArt } from './art.js';
+import { label } from './themes/index.js';
 import { cover } from './sections/cover.js';
 import { hero } from './sections/hero.js';
 import { music } from './sections/music.js';
@@ -35,4 +36,4 @@ app.innerHTML = built.map((s) => s.html).join('');
 built.forEach((s) => s.init?.(app));
 initReveal(app);
 
-document.title = `${data.title} ${data.couple.short}`;
+document.title = `${label('weddingOf')} ${data.couple.short}`;

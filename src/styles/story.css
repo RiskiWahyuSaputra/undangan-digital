@@ -1,6 +1,6 @@
 .story {
   background:
-    var(--art-bouquet) left -40px top 40px / 150px auto no-repeat,
+    var(--art-corner) left -40px top 40px / 150px auto no-repeat,
     linear-gradient(var(--tint), var(--bg-alt));
 }
 

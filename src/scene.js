@@ -1,14 +1,16 @@
 import { art } from './art.js';
 
+const layer = (name, src) => (src ? `<img class="layer layer-${name}" src="${src}" alt="" />` : '');
+
 // Pemandangan berlapis: tiap lapisan dianimasikan sendiri agar terasa hidup.
-export function scene({ arch = true } = {}) {
+export function scene({ center = true } = {}) {
   return `
     <div class="scene" aria-hidden="true">
-      <img class="layer layer-castle" src="${art.castle}" alt="" />
-      <img class="layer layer-birds" src="/img/layers/birds.svg" alt="" />
-      <img class="layer layer-tree-l" src="${art.treeL}" alt="" />
-      <img class="layer layer-tree-r" src="${art.treeR}" alt="" />
-      ${arch ? `<img class="layer layer-arch" src="${art.arch}" alt="" />` : ''}
-      <img class="layer layer-flowers" src="${art.flowers}" alt="" />
+      ${layer('back', art.back)}
+      ${layer('extra', art.extra)}
+      ${layer('side-l', art.sideL)}
+      ${layer('side-r', art.sideR)}
+      ${center ? layer('center', art.center) : ''}
+      ${layer('front', art.front)}
     </div>`;
 }

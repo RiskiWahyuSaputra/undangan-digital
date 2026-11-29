@@ -1,7 +1,7 @@
-/* Penyesuaian saat aset lukisan (public/img/art) tersedia. */
+/* Tema klasik: penyesuaian saat aset lukisan (public/img/art/klasik) tersedia. */
 
 /* Kastil lukisan = latar penuh, bukan potongan */
-.has-art-castle .layer-castle {
+[data-theme='klasik'].has-art-back .layer-back {
   inset: 0;
   top: 0;
   left: 0;
@@ -14,51 +14,51 @@
   mask-image: none;
 }
 
-.has-art-castle .scene::after {
+[data-theme='klasik'].has-art-back .scene::after {
   background: radial-gradient(closest-side, rgb(var(--glow) / 78%) 35%, rgb(var(--glow) / 0%));
 }
 
-.has-art-castle .closing .layer-castle {
+[data-theme='klasik'].has-art-back .closing .layer-back {
   opacity: 0.55;
 }
 
-.has-art-castle .verse-castle {
+[data-theme='klasik'].has-art-back .verse-emblem {
   width: 230px;
   object-position: center 22%;
   mask: radial-gradient(closest-side, #000 62%, transparent);
 }
 
-.has-art-treeL .layer-tree-l,
-.has-art-treeR .layer-tree-r {
+[data-theme='klasik'].has-art-sideL .layer-side-l,
+[data-theme='klasik'].has-art-sideR .layer-side-r {
   height: 74%;
   bottom: 6%;
   opacity: 1;
 }
 
-.has-art-treeL .layer-tree-l {
+[data-theme='klasik'].has-art-sideL .layer-side-l {
   left: -22%;
 }
 
-.has-art-treeR .layer-tree-r {
+[data-theme='klasik'].has-art-sideR .layer-side-r {
   right: -22%;
 }
 
-.has-art-flowers .layer-flowers {
+[data-theme='klasik'].has-art-front .layer-front {
   left: -6%;
   width: 112%;
   bottom: -3%;
 }
 
-.has-art-arch .layer-arch {
+[data-theme='klasik'].has-art-center .layer-center {
   top: 8%;
   width: 86%;
 }
 
 /* Tekstur kertas cat air di bagian-bagian terang */
-.has-art-paper .verse,
-.has-art-paper .couple,
-.has-art-paper .gallery,
-.has-art-paper .story {
+[data-theme='klasik'].has-art-paper .verse,
+[data-theme='klasik'].has-art-paper .couple,
+[data-theme='klasik'].has-art-paper .gallery,
+[data-theme='klasik'].has-art-paper .story {
   background-image: linear-gradient(var(--paper-veil), var(--paper-veil)), var(--art-paper);
   background-size: auto, cover;
   background-position: 0 0, center top;
@@ -66,7 +66,7 @@
 }
 
 /* Bingkai oval lukisan menggantikan bingkai gradasi emas */
-.has-art-frame .person-frame {
+[data-theme='klasik'].has-art-frame .person-frame {
   aspect-ratio: 786 / 1000;
   width: 70%;
   padding: 0;
@@ -75,7 +75,7 @@
   border-radius: 0;
 }
 
-.has-art-frame .person-frame img {
+[data-theme='klasik'].has-art-frame .person-frame img {
   position: absolute;
   inset: var(--frame-inset, 14.5% 15.8% 19.5% 15.8%);
   width: auto;
@@ -83,7 +83,7 @@
   border: 0;
 }
 
-.has-art-frame .person-frame::before {
+[data-theme='klasik'].has-art-frame .person-frame::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -92,36 +92,36 @@
   pointer-events: none;
 }
 
-.has-art-frame .person-frame::after {
+[data-theme='klasik'].has-art-frame .person-frame::after {
   display: none;
 }
 
 /* Bunga bingkai mempelai pria di sisi sebaliknya */
-.has-art-frame .person-left .person-frame::before {
+[data-theme='klasik'].has-art-frame .person-left .person-frame::before {
   transform: scaleX(-1);
 }
 
-.has-art-castle .closing .scene::after {
+[data-theme='klasik'].has-art-back .closing .scene::after {
   width: 135%;
 }
 
 /* Latar desktop memakai lukisan kastil penuh */
-.has-art-castle .backdrop {
+[data-theme='klasik'].has-art-back .backdrop {
   background:
-    var(--art-flowers) center bottom / 900px auto repeat-x,
-    var(--art-castle) center 30% / cover no-repeat;
+    var(--art-front) center bottom / 900px auto repeat-x,
+    var(--art-back) center 30% / cover no-repeat;
   filter: blur(10px) saturate(1.05);
 }
 
 /* Hero tanpa gerbang: kastil jelas, teks di area kabut */
-.has-art-castle .hero .layer-castle {
+[data-theme='klasik'].has-art-back .hero .layer-back {
   object-position: center 20%;
 }
 
-.has-art-castle .hero .hero-text {
+[data-theme='klasik'].has-art-back .hero .hero-text {
   inset: 44% 14% auto;
 }
 
-.has-art-castle .hero .scene::after {
+[data-theme='klasik'].has-art-back .hero .scene::after {
   top: 56%;
 }

@@ -1,3 +1,4 @@
+import { label } from '../themes/index.js';
 import { esc } from '../utils.js';
 
 export function gallery(data) {
@@ -5,7 +6,7 @@ export function gallery(data) {
   return {
     html: `
       <section class="section gallery">
-        <h2 class="script-title" data-reveal>Galeri Foto</h2>
+        <h2 class="script-title" data-reveal>${esc(label('galleryTitle'))}</h2>
         <div class="gallery-grid">
           ${data.gallery
             .map(

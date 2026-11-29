@@ -1,3 +1,4 @@
+import { label } from '../themes/index.js';
 import { esc } from '../utils.js';
 
 const LABEL = { hadir: 'Hadir', tidak: 'Tidak Hadir', ragu: 'Masih Ragu' };
@@ -48,7 +49,7 @@ export function rsvp(data) {
     html: `
       <section class="section rsvp" id="rsvp">
         <div class="card rsvp-card" data-reveal>
-          <h2 class="script-title">Ucapkan Sesuatu</h2>
+          <h2 class="script-title">${esc(label('rsvpTitle'))}</h2>
           <p class="rsvp-intro">Berikan ucapan dan doa restu, serta konfirmasi kehadiran Anda.</p>
           <div class="rsvp-stats" aria-live="polite">
             <span class="stat-hadir"><b data-stat="hadir">0</b> Hadir</span>

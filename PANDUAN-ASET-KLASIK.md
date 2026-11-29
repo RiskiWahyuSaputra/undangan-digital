@@ -1,4 +1,4 @@
-# Panduan membuat aset lukisan dengan Gemini
+# Panduan aset tema klasik (biru-emas) dengan Gemini
 
 Ilustrasi di undangan terdiri dari beberapa lapisan terpisah supaya tiap bagian bisa bergerak sendiri: kastil di belakang, pohon masuk dari samping, bunga naik dari bawah, gerbang membuka. Setiap lapisan dibuat sebagai satu gambar.
 
@@ -8,15 +8,15 @@ Ilustrasi di undangan terdiri dari beberapa lapisan terpisah supaya tiap bagian 
 2. Kalau sudah cocok, untuk gambar-gambar berikutnya **lampirkan gambar kastil tadi** dan tambahkan kalimat:
    `Match the exact painting style, colors and line work of the attached image.`
    Dengan begitu semua lapisan terlihat dari satu set yang sama.
-3. Simpan setiap hasil ke folder `aset-mentah/` dengan nama file persis seperti di tabel (boleh .png/.jpg/.webp).
+3. Simpan setiap hasil ke folder `aset-mentah/klasik/` dengan nama file persis seperti di tabel (boleh .png/.jpg/.webp).
 4. Jalankan:
 
    ```bash
-   tools/.venv/bin/python tools/proses-aset.py --preview
+   tools/.venv/bin/python tools/proses-aset.py klasik --preview
    ```
 
-   Skrip membuang latar hijau, memangkas, mengecilkan, menyimpan WebP ke `public/img/art/`, dan mencatatnya di `src/art.json`. Website langsung memakai gambar baru. Lapisan yang belum ada tetap memakai SVG lama.
-5. Cek `aset-mentah/_pratinjau.jpg`. Kalau masih ada sisa hijau atau tepi terpotong, generate ulang gambar itu saja.
+   Skrip membuang latar hijau, memangkas, mengecilkan, menyimpan WebP ke `public/img/art/klasik/`, dan mencatatnya di `src/themes/klasik/art.json`. Website langsung memakai gambar baru. Lapisan yang belum ada tetap memakai SVG lama.
+5. Cek `aset-mentah/klasik/_pratinjau.jpg`. Kalau masih ada sisa hijau atau tepi terpotong, generate ulang gambar itu saja.
 
 > Kalau venv belum ada: `python3 -m venv tools/.venv && tools/.venv/bin/pip install pillow numpy`
 
@@ -93,4 +93,4 @@ Seamless tileable texture of soft handmade watercolor paper, very light ivory wi
 - Kalau Gemini menambahkan tulisan atau tanda tangan di gambar, generate ulang dengan tambahan `absolutely no text or signature anywhere`.
 - Kalau latarnya tidak hijau polos (ada gradasi atau bayangan), minta: `Make the background one single flat color #00FF00, edge to edge`.
 - Untuk resolusi tertinggi, unduh gambar dengan tombol unduh (bukan screenshot).
-- Bingkai foto: kalau foto tidak pas di dalam lubang oval, atur `--frame-inset` di `src/styles/art.css` (urutan atas, kanan, bawah, kiri).
+- Bingkai foto: kalau foto tidak pas di dalam lubang oval, atur `--frame-inset` di `src/themes/klasik/theme.css` (urutan atas, kanan, bawah, kiri).

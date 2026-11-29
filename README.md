@@ -1,6 +1,14 @@
 # Undangan Digital
 
-Website undangan pernikahan digital satu halaman, tema klasik biru-emas. Dibuat dengan Vite, JavaScript biasa, dan GSAP.
+Website undangan pernikahan digital satu halaman dengan pilihan tema. Dibuat dengan Vite, JavaScript biasa, dan GSAP.
+
+## Tema
+
+| Tema | Gaya | Panduan aset |
+|---|---|---|
+| `klasik` | kastil, cat air biru-emas | [PANDUAN-ASET-KLASIK.md](PANDUAN-ASET-KLASIK.md) |
+
+Pilih tema lewat `theme` di `src/data.js`, atau untuk pratinjau tambahkan `?tema=nama` di link. Tiap tema berisi `src/themes/<tema>/` (CSS dan daftar aset) dan `public/img/art/<tema>/` (gambar).
 
 ## Fitur
 
@@ -27,10 +35,11 @@ npm run build    # hasil di dist/
 
 | Yang diganti | Lokasi |
 |---|---|
-| Nama, orang tua, tanggal, acara, rekening, cerita, teks | `src/data.js` |
+| Tema, nama, orang tua, tanggal, acara, rekening, cerita, teks | `src/data.js` |
+| Judul bagian (mis. "Love Story") | `labels` di `src/data.js` |
 | Foto mempelai, prewedding, galeri | `public/img/foto/` (lalu sesuaikan path di `data.js`) |
-| Musik | `public/audio/musik.mp3` (yang ada sekarang hanya melodi contoh) |
-| Ilustrasi pemandangan | buat dengan Gemini, ikuti [PANDUAN-ASET.md](PANDUAN-ASET.md) (SVG di `public/img/layers/` hanya cadangan) |
+| Musik | `music` di `data.js`; kosong = musik bawaan tema di `public/audio/` (yang ada sekarang hanya melodi contoh) |
+| Ilustrasi pemandangan | buat dengan Gemini, ikuti panduan aset tema (SVG di `public/img/layers/` hanya cadangan) |
 | Warna dan font | variabel di `src/styles/base.css` |
 
 Urutan bagian halaman diatur di array `sections` pada `src/main.js`.

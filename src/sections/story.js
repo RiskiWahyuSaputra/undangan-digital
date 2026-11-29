@@ -1,3 +1,4 @@
+import { label } from '../themes/index.js';
 import { esc } from '../utils.js';
 
 export function story(data) {
@@ -5,7 +6,7 @@ export function story(data) {
   return {
     html: `
       <section class="section story">
-        <h2 class="script-title" data-reveal>Love Story</h2>
+        <h2 class="script-title" data-reveal>${esc(label('storyTitle'))}</h2>
         <img class="story-photo" src="${esc(data.coverPhoto)}" alt="Foto ${esc(data.couple.short)}" loading="lazy" data-reveal="zoom" />
         <ol class="timeline">
           ${data.story

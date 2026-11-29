@@ -1,0 +1,80 @@
+import { data } from '../data.js';
+import klasikArt from './klasik/art.json';
+import jawaArt from './jawa/art.json';
+
+// Label bawaan. Tema boleh menimpa sebagian, data.labels menimpa paling akhir.
+const baseLabels = {
+  weddingOf: 'The Wedding of',
+  guestTo: 'Kepada Yth. Bapak/Ibu/Saudara/i',
+  openButton: 'Buka Undangan',
+  verseTitle: 'With Love',
+  countdownTitle: 'Menuju Hari Bahagia',
+  eventsEyebrow: 'Save the date',
+  eventsTitle: 'Rangkaian Acara',
+  storyTitle: 'Love Story',
+  galleryTitle: 'Galeri Foto',
+  giftTitle: 'Wedding Gift',
+  rsvpTitle: 'Ucapkan Sesuatu',
+  closingSign: 'Kami yang berbahagia,',
+};
+
+// Kunci lapisan: back (latar), sideL/sideR (samping), center (gerbang/gunungan),
+// front (hiasan bawah), extra (hiasan kecil), corner (hiasan sudut), frame, paper.
+const themes = {
+  klasik: {
+    fallback: {
+      back: '/img/layers/castle.svg',
+      sideL: '/img/layers/tree-left.svg',
+      sideR: '/img/layers/tree-right.svg',
+      center: '/img/layers/arch.svg',
+      front: '/img/layers/flowers.svg',
+      extra: '/img/layers/birds.svg',
+      corner: '/img/layers/bouquet.svg',
+    },
+    ready: klasikArt,
+    labels: {},
+    music: '/audio/musik.mp3',
+  },
+  jawa: {
+    fallback: {
+      back: '/img/layers/jawa/latar.svg',
+      sideL: '/img/layers/jawa/wayang-kiri.svg',
+      sideR: '/img/layers/jawa/wayang-kanan.svg',
+      center: '/img/layers/jawa/gunungan.svg',
+      front: '/img/layers/jawa/ornamen-bawah.svg',
+      extra: '',
+      corner: '/img/layers/jawa/sudut.svg',
+    },
+    ready: jawaArt,
+    labels: {
+      weddingOf: 'Pawiwahan',
+      guestTo: 'Katur dhumateng Bapak/Ibu/Saudara/i',
+      verseTitle: 'Pambuka',
+      eventsEyebrow: 'Mugi kersa rawuh',
+      eventsTitle: 'Adicara',
+      storyTitle: 'Lampahing Tresna',
+      giftTitle: 'Tanda Katresnan',
+      rsvpTitle: 'Pangestu & Donga',
+      closingSign: 'Ingkang gadhah gati,',
+    },
+    music: '/audio/gamelan.mp3',
+  },
+};
+
+function pick() {
+  const fromUrl = new URLSearchParams(location.search).get('tema');
+  return themes[fromUrl] ? fromUrl : themes[data.theme] ? data.theme : 'klasik';
+}
+
+export const themeName = pick();
+const t = themes[themeName];
+
+export const theme = {
+  name: themeName,
+  ready: t.ready,
+  art: { frame: '', paper: '', ...t.fallback, ...t.ready },
+  labels: { ...baseLabels, ...t.labels, ...data.labels },
+  music: data.music || t.music,
+};
+
+export const label = (key) => theme.labels[key];

@@ -1,6 +1,6 @@
 .events {
   background:
-    var(--art-flowers) center bottom / 100% auto no-repeat,
+    var(--art-front) center bottom / 100% auto no-repeat,
     linear-gradient(var(--band), var(--band-2) 60%, var(--tint));
   padding-bottom: 160px;
 }
@@ -20,7 +20,7 @@
 
 .event {
   background:
-    var(--art-bouquet) right -30px bottom -24px / 130px auto no-repeat,
+    var(--art-corner) right -30px bottom -24px / 130px auto no-repeat,
     var(--surface-strong);
 }
 

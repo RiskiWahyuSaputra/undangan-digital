@@ -46,9 +46,9 @@
   --shadow: 44 69 105;
   --glow: 255 255 255;
   /* Gambar dekorasi: diganti otomatis oleh src/art.js bila aset lukisan sudah ada */
-  --art-castle: url('/img/layers/castle.svg');
-  --art-flowers: url('/img/layers/flowers.svg');
-  --art-bouquet: url('/img/layers/bouquet.svg');
+  --art-back: url('/img/layers/castle.svg');
+  --art-front: url('/img/layers/flowers.svg');
+  --art-corner: url('/img/layers/bouquet.svg');
   --art-paper: none;
 }
 
@@ -106,8 +106,8 @@ a {
   inset: 0;
   z-index: -1;
   background:
-    var(--art-flowers) center bottom / 560px auto repeat-x,
-    var(--art-castle) center 20% / 620px auto no-repeat,
+    var(--art-front) center bottom / 560px auto repeat-x,
+    var(--art-back) center 20% / 620px auto no-repeat,
     var(--page-gradient);
   filter: blur(6px) saturate(0.9);
   transform: scale(1.06);

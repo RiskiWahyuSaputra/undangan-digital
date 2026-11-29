@@ -13,7 +13,7 @@
   will-change: transform;
 }
 
-.layer-castle {
+.layer-back {
   left: 50%;
   top: 6%;
   width: 96%;
@@ -35,34 +35,34 @@
   pointer-events: none;
 }
 
-.layer-birds {
+.layer-extra {
   top: 9%;
   left: 18%;
   width: 26%;
   animation: drift 14s ease-in-out infinite alternate;
 }
 
-.layer-tree-l,
-.layer-tree-r {
+.layer-side-l,
+.layer-side-r {
   bottom: 10%;
   height: 60%;
   width: auto;
   opacity: 0.8;
 }
 
-.layer-tree-l {
+.layer-side-l {
   left: -16%;
   transform-origin: left bottom;
   animation: sway 7s ease-in-out infinite alternate;
 }
 
-.layer-tree-r {
+.layer-side-r {
   right: -16%;
   transform-origin: right bottom;
   animation: sway 8s ease-in-out infinite alternate-reverse;
 }
 
-.layer-arch {
+.layer-center {
   left: 50%;
   top: 12%;
   width: 80%;
@@ -70,7 +70,7 @@
   translate: -50% 0;
 }
 
-.layer-flowers {
+.layer-front {
   z-index: 2;
   left: -4%;
   bottom: -2%;

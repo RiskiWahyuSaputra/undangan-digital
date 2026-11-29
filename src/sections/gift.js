@@ -1,3 +1,4 @@
+import { label } from '../themes/index.js';
 import { esc, icon } from '../utils.js';
 
 async function copyText(text) {
@@ -45,7 +46,7 @@ export function gift(data) {
     html: `
       <section class="section gift">
         <div class="card gift-card" data-reveal>
-          <h2 class="script-title">Wedding Gift</h2>
+          <h2 class="script-title">${esc(label('giftTitle'))}</h2>
           <p>${esc(g.intro)}</p>
           <button class="btn" type="button" id="gift-toggle" aria-expanded="false" aria-controls="gift-list">${icon.gift} Klik di Sini</button>
           <div class="gift-list" id="gift-list" hidden>

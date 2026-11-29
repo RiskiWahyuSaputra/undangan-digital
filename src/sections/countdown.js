@@ -1,3 +1,4 @@
+import { label } from '../themes/index.js';
 import { esc } from '../utils.js';
 
 const units = [
@@ -12,7 +13,7 @@ export function countdown(data) {
     html: `
       <section class="countdown" style="--photo: url('${esc(data.coverPhoto)}')">
         <div class="countdown-inner">
-          <h2 class="script-title" data-reveal>Menuju Hari Bahagia</h2>
+          <h2 class="script-title" data-reveal>${esc(label('countdownTitle'))}</h2>
           <div class="countdown-grid" role="timer" aria-live="off" data-reveal>
             ${units.map(([k, label]) => `<div class="countdown-box"><span data-unit="${k}">0</span><small>${label}</small></div>`).join('')}
           </div>

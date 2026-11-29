@@ -1,7 +1,9 @@
+import { theme } from '../themes/index.js';
+
 // Tombol piringan musik. Musik baru diputar setelah tamu menekan "Buka Undangan"
 // karena browser memblokir autoplay bersuara.
-export function music(data) {
-  if (!data.music) return { html: '' };
+export function music() {
+  if (!theme.music) return { html: '' };
   return {
     html: `
       <button class="music" id="music" type="button" aria-label="Putar musik" aria-pressed="false" hidden>
@@ -15,7 +17,7 @@ export function music(data) {
       </button>`,
     init(root) {
       const btn = root.querySelector('#music');
-      const audio = new Audio(data.music);
+      const audio = new Audio(theme.music);
       audio.loop = true;
       audio.volume = 0.6;
       let wanted = false;

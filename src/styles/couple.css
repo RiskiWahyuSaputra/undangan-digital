@@ -8,12 +8,12 @@
   position: absolute;
   inset: 0 0 auto;
   height: 70px;
-  background: var(--art-flowers) center top / 100% auto no-repeat;
+  background: var(--art-front) center top / 100% auto no-repeat;
   transform: scaleY(-1);
   opacity: 0.9;
 }
 
-.verse-castle {
+.verse-emblem {
   width: 150px;
   margin: 24px auto 10px;
   border-radius: 50%;
@@ -99,7 +99,7 @@
   width: 62%;
   aspect-ratio: 200 / 130;
   bottom: -10%;
-  background: var(--art-bouquet) center / contain no-repeat;
+  background: var(--art-corner) center / contain no-repeat;
 }
 
 .person-right .person-frame::after {

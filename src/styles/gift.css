@@ -4,7 +4,7 @@
 
 .gift-card {
   background:
-    var(--art-bouquet) right -56px top -34px / 120px auto no-repeat,
+    var(--art-corner) right -56px top -34px / 120px auto no-repeat,
     var(--surface-strong);
 }
 
